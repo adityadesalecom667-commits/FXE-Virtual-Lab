@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Electronics Lab | Home</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --teal: #0f766e;
+      --teal-hover: #0d9488;
+      --teal-soft: #ccfbf1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --teal: #14b8a6;
+      --teal-hover: #2dd4bf;
+      --teal-soft: #134e4a;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px 20px 60px;
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .college-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .theme-btn {
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--teal);
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero .college-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .cta-btn:hover {
+      background: var(--teal-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Cards Grid */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .section-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .member-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .roll-badge {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      min-width: 48px;
+      text-align: center;
+    }
+
+    body.dark .roll-badge {
+      color: #5eead4;
+    }
+
+    .member-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Theory Grid */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .theory-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .theory-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .theory-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .formula {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="college-badge">FY B.Tech • IT-B / Division J • Mini Project</div>
+      <button class="theme-btn" id="themeBtn">◐ Dark mode</button>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="college-name">PVG's College of Engineering and Technology, Pune</div>
+      <h1>Virtual Electronics Lab</h1>
+      <p>
+        An interactive browser-based simulation platform for Fundamentals of Electronics Engineering (FXE).
+        Explore diodes, rectifiers, BJT DC load lines, operational amplifiers, and digital logic gates
+        with live circuit diagrams, real-time calculations, and output waveforms.
+      </p>
+      <a href="index.html" class="cta-btn">Open Simulator →</a>
+    </div>
+
+    <!-- Team Members -->
+    <div class="section-card">
+      <h2>Project Members</h2>
+      <p class="section-desc">Branch: IT-B • Division: J</p>
+      <div class="team-grid">
+        <div class="member-card">
+          <div class="roll-badge">J39</div>
+          <div class="member-name">Madhura Choughule</div>
+        </div>
+        <div class="member-card">
+          <div class="roll-badge">J40</div>
+          <div class="member-name">Shantanu Chinchore</div>
+        </div>
+        <div class="member-card">
+          <div class="roll-badge">J41</div>
+          <div class="member-name">Om Power</div>
+        </div>
+        <div class="member-card">
+          <div class="roll-badge">J42</div>
+          <div class="member-name">Sanika Kulkarni</div>
+        </div>
+        <div class="member-card">
+          <div class="roll-badge">J43</div>
+          <div class="member-name">Nakshatra Deshpande</div>
+        </div>
+        <div class="member-card">
+          <div class="roll-badge">J44</div>
+          <div class="member-name">Aditya Desale</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theory Section -->
+    <div class="section-card">
+      <h2>Project Theory</h2>
+      <p class="section-desc">Core concepts and governing equations simulated in the Virtual Electronics Lab.</p>
+      <div class="theory-grid">
+        <div class="theory-box">
+          <h3>01 · Diodes &amp; Rectifiers</h3>
+          <p>
+            A rectifier uses P-N junction diodes to convert alternating current (AC) into pulsating direct current (DC).
+            Adding a parallel capacitor filter smooths out the voltage variations and reduces the ripple factor (γ).
+          </p>
+          <span class="formula">
+            HWR: Vdc = Vm / π | γ ≈ 1.21<br />
+            FWR/BR: Vdc = 2Vm / π | γ ≈ 0.48
+          </span>
+        </div>
+
+        <div class="theory-box">
+          <h3>02 · BJT DC Load Line</h3>
+          <p>
+            In a Common-Emitter (CE) transistor configuration, the DC load line plots all possible combinations
+            of collector current (IC) and collector-emitter voltage (VCE). The operating point (Q-point) lies in the
+            Cut-off, Active, or Saturation region depending on base current (IB).
+          </p>
+          <span class="formula">
+            IC = β · IB | VCE = VCC − IC · RC<br />
+            IC(sat) = VCC / RC
+          </span>
+        </div>
+
+        <div class="theory-box">
+          <h3>03 · Operational Amplifiers</h3>
+          <p>
+            An Op-Amp in closed-loop mode uses negative feedback through resistors (Rin and Rf) to achieve
+            a stable, predictable voltage gain. If the amplified signal exceeds ±Vsat, the output clips at the supply rails.
+          </p>
+          <span class="formula">
+            Inverting: Av = −Rf / Rin<br />
+            Non-Inverting: Av = 1 + (Rf / Rin)
+          </span>
+        </div>
+
+        <div class="theory-box">
+          <h3>04 · Digital Logic Gates</h3>
+          <p>
+            Logic gates perform basic Boolean algebra operations on binary inputs (0 and 1). Universal gates
+            (NAND and NOR) can implement any logic function, while XOR and XNOR are widely used in arithmetic
+            and comparison circuits.
+          </p>
+          <span class="formula">
+            AND: A · B | OR: A + B<br />
+            XOR: A ⊕ B | NAND: (A · B)'
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      PVG's College of Engineering and Technology, Pune • Virtual Electronics Lab Mini Project
+    </footer>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀ Light mode' : '◐ Dark mode';
+    });
+  </script>
+</body>
+</html>
